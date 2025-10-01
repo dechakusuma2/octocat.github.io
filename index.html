@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Personal Web</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <style>
+        /* --- ANIMASI --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+        .fade-in.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- NAVBAR --- */
+        .custom-navbar {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            transition: background 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+
+        .custom-navbar:hover {
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .text-gradient {
+            color: #007bff; /* Fallback color for accessibility */
+            background: linear-gradient(45deg, #007bff, #6f42c1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: #444; /* Removed !important */
+            transition: color 0.3s, transform 0.2s;
+        }
+
+        .nav-link:hover {
+            color: #007bff !important;
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            color: #007bff !important;
+            font-weight: 600;
+        }
+        
+        .btn-contact {
+            background: linear-gradient(45deg, #007bff, #6f42c1);
+            color: #fff; /* Removed !important */
+            font-weight: 500;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .btn-contact:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+        }
+
+        /* --- HERO --- */
+        .hero-card {
+            background: linear-gradient(135deg, #f8f9fa, #ffffff);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .btn-hero {
+            background: linear-gradient(45deg, #007bff, #6f42c1);
+            color: #fff;
+            font-weight: 500;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-hero:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 123, 255, 0.3);
+            color: #fff;
+        }
+        .profile-img {
+            max-width: 320px;
+            transition: transform 0.3s ease;
+        }
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- CARD & HOVER --- */
+        .hover-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .hover-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        .hover-skill {
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+        }
+        .hover-skill:hover {
+            transform: scale(1.05);
+            background: linear-gradient(90deg, #0d6efd, #0dcaf0);
+            color: #fff;
+        }
+
+        /* --- SOSIAL MEDIA BUTTON --- */
+        .social-btn {
+            width: 80px;
+            height: 80px;
+            font-size: 35px;
+            border-radius: 50%;
+            transition: all 0.4s ease;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+        .social-btn:hover {
+            transform: scale(1.2) rotate(10deg);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        .insta {
+            background: linear-gradient(45deg, #fd1d1d, #e1306c, #c13584, #833ab4, #5851db);
+            color: #fff;
+        }
+        .tiktok {
+            /* Using color stops for smoother gradient */
+            background: linear-gradient(45deg, #25F4EE 0%, #000000 50%, #FE2C55 100%);
+            color: #fff;
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            background: linear-gradient(135deg, #1c1c1c, #2c2c2c);
+        }
+        .footer-icon {
+            font-size: 24px;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+        .footer-icon:hover {
+            color: #0d6efd;
+            transform: translateY(-5px) scale(1.2);
+            text-shadow: 0 0 10px rgba(13, 110, 253, 0.7);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg sticky-top shadow-sm custom-navbar animate-navbar">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-gradient" href="#">@DECHA KUSUMA</a>
+    <button class="navbar-toggler border-0 shadow-none" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="#">Beranda</a></li>
+        <li class="nav-item"><a class="nav-link" href="#riwayat-pendidikan">Riwayat Pendidikan</a></li>
+        <li class="nav-item"><a class="nav-link" href="#keahlian">Keahlian</a></li>
+        <li class="nav-item"><a class="nav-link" href="#artikel">Artikel</a></li>
+        <li class="nav-item">
+          <a class="nav-link btn-contact px-3 py-1 rounded-pill ms-lg-3" href="#hubungi">Hubungi Saya</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<style>
+/* Background transparan dengan blur */
+.custom-navbar {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  transition: all 0.4s ease;
+}
+
+/* Animasi navbar saat muncul */
+.animate-navbar {
+  animation: slideDown 0.8s ease;
+}
+@keyframes slideDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Brand dengan gradient */
+.text-gradient {
+  background: linear-gradient(45deg, #0d6efd, #6610f2, #d63384);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientMove 6s infinite linear;
+  background-size: 200% 200%;
+}
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Link animasi hover */
+.navbar-nav .nav-link {
+  position: relative;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+.navbar-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background: #0d6efd;
+  transition: width 0.3s ease;
+}
+.navbar-nav .nav-link:hover::after,
+.navbar-nav .nav-link.active::after {
+  width: 100%;
+}
+
+/* Tombol hubungi */
+.btn-contact {
+  background: linear-gradient(45deg, #0d6efd, #6610f2);
+  color: #fff !important;
+  font-weight: 600;
+  transition: 0.3s;
+  box-shadow: 0 0 10px rgba(13, 110, 253, 0.4);
+}
+.btn-contact:hover {
+  background: linear-gradient(45deg, #6610f2, #d63384);
+  transform: scale(1.08);
+  box-shadow: 0 0 20px rgba(102, 16, 242, 0.6);
+}
+</style>
+
+  <!-- Hero -->
+<section class="hero-section py-5 fade-in">
+  <canvas id="sparkle"></canvas>
+  <div class="container">
+    <div class="card border-0 p-4 p-md-5 rounded-5 shadow-lg hero-card">
+      <div class="row align-items-center">
+        
+        <!-- Text -->
+        <div class="col-md-6 text-center text-md-start animate-left">
+          <h5 class="fw-semibold text-primary mb-2">Selamat Datang di Personal Website</h5>
+          <h1 class="fw-bold display-4 mb-3">
+            <span class="animated-gradient">Decha</span> Kusuma
+          </h1>
+          <p class="lead mb-1">Siswa Jurusan Rekayasa Perangkat Lunak</p>
+          <p class="text-muted">SMK Negeri 8 Jember</p>
+          <a href="#hubungi" class="btn btn-lg rounded-pill px-4 btn-hero mt-3 shadow-lg">Hubungi Saya</a>
+        </div>
+        
+        <!-- Foto -->
+        <div class="col-md-6 text-center mt-4 mt-md-0 animate-right">
+          <div class="profile-wrapper">
+            <img src="decha.jpeg" class="img-fluid rounded-5 shadow-lg profile-img" alt="Foto Profil" />
+            <div class="profile-glow"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* 🌸 Background elegan dengan aksen pink */
+.hero-section {
+  background: linear-gradient(135deg, #fdfbff, #fff8fb, #f3e5f5);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Canvas sparkle */
+#sparkle {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* 💫 Ornamen glowing mengapung */
+.hero-section::before,
+.hero-section::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.6;
+  animation: float 8s ease-in-out infinite alternate;
+  z-index: 0;
+}
+.hero-section::before {
+  top: -80px; right: -100px;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(255,105,180,0.3), transparent 70%);
+}
+.hero-section::after {
+  bottom: -120px; left: -100px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(255,192,203,0.35), transparent 70%);
+}
+
+/* Animasi floating */
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-30px); }
+}
+
+/* 🌈 Nama dengan gradient */
+.animated-gradient {
+  background: linear-gradient(270deg, #ff4da6, #6610f2, #d63384, #ff80bf);
+  background-size: 600% 600%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientMove 6s ease infinite;
+}
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Animasi fade & slide */
+.fade-in { animation: fadeInUp 1.2s ease forwards; opacity: 0; }
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-left { animation: slideInLeft 1s ease; }
+.animate-right { animation: slideInRight 1s ease; }
+@keyframes slideInLeft {
+  from { transform: translateX(-70px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes slideInRight {
+  from { transform: translateX(70px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* Foto + Glow */
+.profile-wrapper { position: relative; display: inline-block; z-index: 1; }
+.profile-img {
+  transition: 0.5s ease;
+  border: 4px solid rgba(255,255,255,0.7);
+}
+.profile-img:hover { transform: scale(1.06) rotate(1deg); }
+.profile-glow {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  border-radius: 20px;
+  background: radial-gradient(circle, rgba(255,20,147,0.25), transparent 70%);
+  filter: blur(25px);
+  z-index: -1;
+  animation: pulse 3s infinite ease-in-out;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.1); opacity: 0.9; }
+}
+
+/* Card transparan */
+.hero-card {
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,0.3);
+  z-index: 1;
+}
+
+/* Tombol elegan */
+.btn-hero {
+  background: linear-gradient(45deg, #ff4da6, #d63384);
+  color: #fff;
+  border: none;
+  transition: 0.4s;
+  box-shadow: 0 0 15px rgba(255,77,166,0.4);
+}
+.btn-hero:hover {
+  background: linear-gradient(45deg, #ff80bf, #ff4da6);
+  transform: scale(1.08);
+  box-shadow: 0 0 25px rgba(214,51,132,0.6);
+}
+</style>
+
+<script>
+/* ✨ Sparkle Particles */
+const canvas = document.getElementById("sparkle");
+const ctx = canvas.getContext("2d");
+let w, h;
+function resizeCanvas() {
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+const stars = Array.from({length: 70}, () => ({
+  x: Math.random() * w,
+  y: Math.random() * h,
+  r: Math.random() * 2,
+  d: Math.random() * 0.5 + 0.2
+}));
+
+function drawStars() {
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = "rgba(255,182,193,0.8)";
+  ctx.beginPath();
+  for (let s of stars) {
+    ctx.moveTo(s.x, s.y);
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+  }
+  ctx.fill();
+  moveStars();
+}
+
+function moveStars() {
+  for (let s of stars) {
+    s.y += s.d;
+    if (s.y > h) {
+      s.y = 0;
+      s.x = Math.random() * w;
+    }
+  }
+}
+
+function animateStars() {
+  drawStars();
+  requestAnimationFrame(animateStars);
+}
+animateStars();
+</script>
+
+    <section class="my-5 pendidikan-keahlian">
+  <div class="container">
+    <div class="row g-4">
+      
+     <!-- Riwayat Pendidikan & Keahlian -->
+<section class="my-5">
+  <div class="container">
+    <div class="row g-4 align-items-stretch">
+      
+     <!-- Riwayat Pendidikan & Keahlian -->
+<section class="my-5">
+  <div class="container">
+    <div class="row g-4">
+      
+      <!-- Riwayat Pendidikan -->
+      <div class="col-md-6 d-flex">
+        <div class="card shadow-lg rounded-4 border-0 overflow-hidden flex-fill animate-fade">
+          <div class="card-header bg-warning text-white text-center py-3">
+            <h3 class="mb-0"><i class="bi bi-mortarboard-fill me-2"></i>Riwayat Pendidikan</h3>
+          </div>
+          <div class="card-body p-4">
+
+            <div class="edu-card" style="--delay:0.2s">
+              <h5 class="fw-bold text-dark mb-1"><i class="bi bi-laptop-fill text-primary me-2"></i> 🎓 SMKN 8 Jember</h5>
+              <p class="mb-1">Jurusan Rekayasa Perangkat Lunak</p>
+              <small class="text-muted"><i class="bi bi-calendar-event"></i> 2024 - sekarang</small>
+            </div>
+
+            <div class="edu-card" style="--delay:0.6s">
+              <h5 class="fw-bold text-dark mb-1"><i class="bi bi-building text-success me-2"></i> 🏫 SMPN 1 Umbulsari</h5>
+              <small class="text-muted"><i class="bi bi-calendar-event"></i> 2018 - 2021</small>
+            </div>
+
+            <div class="edu-card" style="--delay:1s">
+              <h5 class="fw-bold text-dark mb-1"><i class="bi bi-book-fill text-danger me-2"></i> 📘 SDN Tegalwangi 03</h5>
+              <small class="text-muted"><i class="bi bi-calendar-event"></i> 2012 - 2018</small>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Keahlian -->
+      <div class="col-md-6 d-flex">
+        <div class="card shadow-lg rounded-4 border-0 overflow-hidden flex-fill animate-fade">
+          <div class="card-header bg-primary text-white text-center py-3">
+            <h3 class="mb-0"><i class="bi bi-lightbulb-fill me-2"></i>Keahlian</h3>
+          </div>
+          <div class="card-body p-4">
+
+            <div class="skill-card" style="--delay:0.2s">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="fw-bold"><i class="bi bi-code-slash text-primary me-2"></i> Java</span>
+                <span class="badge bg-light text-dark">80%</span>
+              </div>
+              <div class="progress rounded-pill" style="height: 14px;">
+                <div class="progress-bar bg-primary progress-animated" style="width: 80%;"></div>
+              </div>
+            </div>
+
+            <div class="skill-card" style="--delay:0.6s">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="fw-bold"><i class="bi bi-filetype-html text-danger me-2"></i> HTML / CSS / JavaScript</span>
+                <span class="badge bg-light text-dark">90%</span>
+              </div>
+              <div class="progress rounded-pill" style="height: 14px;">
+                <div class="progress-bar bg-danger progress-animated" style="width: 90%;"></div>
+              </div>
+            </div>
+
+            <div class="skill-card" style="--delay:1s">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="fw-bold"><i class="bi bi-bootstrap-fill text-purple me-2"></i> Bootstrap</span>
+                <span class="badge bg-light text-dark">85%</span>
+              </div>
+              <div class="progress rounded-pill" style="height: 14px;">
+                <div class="progress-bar bg-purple progress-animated" style="width: 85%;"></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+/* Animasi masuk */
+.animate-fade { animation: fadeInUp 1s ease both; }
+@keyframes fadeInUp { from {opacity:0; transform:translateY(30px);} to {opacity:1; transform:translateY(0);} }
+
+/* Kartu Pendidikan */
+.edu-card {
+  background: #fdfdfd;
+  border-radius: 12px;
+  padding: 15px 18px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+  opacity: 0;
+  transform: translateY(25px);
+  animation: fadeInUp 0.8s forwards;
+  animation-delay: var(--delay);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.edu-card:hover { transform: translateY(-4px); box-shadow: 0 6px 16px rgba(0,0,0,0.15); }
+
+/* Kartu Skill */
+.skill-card {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 15px 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+  opacity: 0;
+  transform: translateY(25px);
+  animation: fadeInUp 0.8s forwards;
+  animation-delay: var(--delay);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.skill-card:hover { transform: translateY(-4px); box-shadow: 0 6px 16px rgba(0,0,0,0.15); }
+
+.progress-bar { transition: width 1.8s ease-in-out; }
+.bg-purple { background: linear-gradient(45deg, #6610f2, #d63384); }
+</style>
+K
+   <!-- Artikel Section -->
+<section class="my-5">
+  <div class="container">
+    <h2 class="section-title text-center fw-bold mb-4">Artikel Terbaru</h2>
+    <div class="title-line"></div>
+
+    <div class="row g-4 mt-4">
+
+      <!-- Artikel 1 -->
+      <div class="col-md-4">
+        <div class="card article-card h-100 animate-up">
+          <div class="img-wrapper">
+            <img src="kucing2.jpg" class="card-img-top" alt="Artikel" />
+            <div class="img-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Tips Belajar Web untuk Pemula</h5>
+            <p class="card-text">Belajar web development dimulai dari HTML, CSS, dan JavaScript...</p>
+            <a href="artikel.html" class="btn btn-read">Baca Artikel</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Artikel 2 -->
+      <div class="col-md-4">
+        <div class="card article-card h-100 animate-up" style="animation-delay:.2s;">
+          <div class="img-wrapper">
+            <img src="MIC.jpeg" class="card-img-top" alt="Artikel" />
+            <div class="img-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Manfaat Belajar Pemrograman di Era Digital</h5>
+            <p class="card-text">Pemrograman membuka peluang karir, melatih pola pikir logis</p>
+            <a href="artikel2.html" class="btn btn-read">Baca Artikel</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Artikel 3 -->
+      <div class="col-md-4">
+        <div class="card article-card h-100 animate-up" style="animation-delay:.4s;">
+          <div class="img-wrapper">
+            <img src="kucing7.jpg" class="card-img-top" alt="Artikel" />
+            <div class="img-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Strategi Efektif Mengatur Waktu Belajar</h5>
+            <p class="card-text">Gunakan metode Pomodoro, buat jadwal belajar.</p>
+            <a href="artikel3.html" class="btn btn-read">Baca Artikel</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+/* Judul seksi */
+.section-title {
+  font-size: 2.4rem;
+  position: relative;
+  color: #2c3e50;
+}
+.title-line {
+  width: 90px;
+  height: 4px;
+  background: linear-gradient(45deg, #0d6efd, #6610f2);
+  margin: 12px auto 0;
+  border-radius: 2px;
+}
+
+/* Card artikel */
+.article-card {
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  transition: all 0.4s ease;
+}
+.article-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  border: 1px solid rgba(13,110,253,0.3);
+}
+
+/* Efek gambar */
+.img-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px 20px 0 0;
+}
+.img-wrapper img {
+  transition: transform 0.6s ease;
+  width: 100%;
+  display: block;
+}
+.article-card:hover img {
+  transform: scale(1.12);
+}
+/* Overlay gradient */
+.img-overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 40%;
+  background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.article-card:hover .img-overlay {
+  opacity: 1;
+}
+
+/* Konten card */
+.card-body {
+  padding: 20px;
+  text-align: center;
+}
+.card-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  transition: color 0.3s;
+}
+.article-card:hover .card-title {
+  color: #0d6efd;
+}
+.card-text {
+  font-size: 0.95rem;
+  color: #6c757d;
+  margin-bottom: 15px;
+}
+
+/* Tombol custom */
+.btn-read {
+  display: inline-block;
+  background: linear-gradient(45deg, #0d6efd, #6610f2);
+  color: white;
+  padding: 8px 22px;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+.btn-read:hover {
+  background: linear-gradient(45deg, #6610f2, #d63384);
+  box-shadow: 0 0 18px rgba(102,16,242,0.5);
+  transform: scale(1.08);
+}
+
+/* Animasi fade-up */
+.animate-up {
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeUp 1s forwards;
+}
+@keyframes fadeUp {
+  to {opacity: 1; transform: translateY(0);}
+}
+</style>
+
+   <!-- Hubungi Saya -->
+<section id="hubungi" class="hubungi-section">
+  <div class="hubungi-card">
+    <h2>Hubungi Saya</h2>
+    <p>Silakan hubungi atau ikuti saya melalui sosial media di bawah ini</p>
+
+    <div class="social-container">
+      <a href="https://wa.me/6281234567890" target="_blank" aria-label="WhatsApp" class="social-btn whatsapp">
+        <i class="bi bi-whatsapp"></i>
+        <span>WhatsApp</span>
+      </a>
+      <a href="https://instagram.com/dechaovaa" target="_blank" aria-label="Instagram" class="social-btn instagram">
+        <i class="bi bi-instagram"></i>
+        <span>Instagram</span>
+      </a>
+      <a href="https://tiktok.com/@dechaaova" target="_blank" aria-label="TikTok" class="social-btn tiktok">
+        <i class="bi bi-tiktok"></i>
+        <span>TikTok</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+/* Background elegan */
+.hubungi-section {
+  background: linear-gradient(135deg, #141e30, #243b55);
+  padding: 80px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Card transparan glassmorphism */
+.hubungi-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 50px 30px;
+  color: #fff;
+  max-width: 700px;
+  margin: auto;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  animation: fadeUp 1.2s ease;
+}
+
+.hubungi-card h2 {
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.hubungi-card p {
+  color: #d1d1d1;
+  margin-bottom: 40px;
+}
+
+/* Container icon */
+.social-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+/* Tombol sosial */
+.social-btn {
+  width: 120px;
+  height: 120px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  transition: all 0.4s ease;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Label */
+.social-btn span {
+  font-size: 0.9rem;
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+/* Efek hover neon glow */
+.social-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: inherit;
+  filter: blur(20px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.social-btn:hover::before {
+  opacity: 1;
+}
+
+.social-btn:hover {
+  transform: translateY(-8px) scale(1.08);
+}
+
+/* Warna unik tiap sosmed */
+.whatsapp {
+  background: linear-gradient(135deg, #25d366, #128c7e);
+}
+.instagram {
+  background: radial-gradient(circle at 30% 30%, #feda75, #d62976, #962fbf, #4f5bd5);
+}
+.tiktok {
+  background: linear-gradient(135deg, #25f4ee, #fe2c55);
+}
+
+/* Floating effect */
+.social-btn {
+  animation: float 4s ease-in-out infinite;
+}
+.social-btn:nth-child(2) { animation-delay: 0.5s; }
+.social-btn:nth-child(3) { animation-delay: 1s; }
+
+/* Animasi */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes fadeUp {
+  from {opacity:0; transform: translateY(30px);}
+  to {opacity:1; transform: translateY(0);}
+}
+</style>
+
+    <!-- footer -->
+    <footer class="footer text-white text-center py-4 fade-in">
+        <div class="container">
+            <h5 class="mb-2">Terima Kasih sudah berkunjung 👋</h5>
+            <p class="mb-3">Dibuat oleh <b>Decha Kusuma</b></p>
+            <div class="d-flex justify-content-center gap-3 mb-2">
+                <a href="https://wa.me/6281234567890" target="_blank" class="footer-icon"><i class="bi bi-whatsapp"></i></a>
+                <a href="https://instagram.com/dechaovaa" target="_blank" class="footer-icon"><i class="bi bi-instagram"></i></a>
+                <a href="https://tiktok.com/@dechaaova" target="_blank" class="footer-icon"><i class="bi bi-tiktok"></i></a>
+            </div>
+            <small class="text-light">&copy; 2025 All Rights Reserved</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const elements = document.querySelectorAll('.fade-in');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('show');
+            });
+        }, { threshold: 0.2 });
+        elements.forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
